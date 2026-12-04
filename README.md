@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24229151.svg)](https://doi.org/10.5281/zenodo.24229151)
 
 **Leakage-safe, cross-city early warning of essential-item price shocks in Pakistan**  
-Version: `0.1.0` · Research prototype · 9 November 2026
+Version: `0.2.0` · Research prototype · 4 December 2026
 
 ## Research objective
 
@@ -83,6 +83,39 @@ Models:
 - `pooled_ridge`: a single ridge model trained across all city/item panels using seven lag-derived features.
 
 The `WATCH` state is raised when the upper prediction bound reaches the configured shock threshold. `ALERT` is raised when the lower bound reaches it. These are research labels, not operational advice.
+
+## Results on official PBS data (v0.2.0)
+
+First run of the full pipeline on the pinned PBS weekly SPI city–item file: 51 items in 17 cities, 30,240 clean weekly prices, 22,464 forecast examples over 26 forecast weeks. Chronological split: fit on origins up to 26 February 2026, calibrate on 5 March – 2 April, test on **6 untouched weeks, 9 April – 14 May 2026 (5,184 city–item forecasts)**. Conformal intervals target 90% coverage.
+
+**Forecast error** (one-week-ahead log return; lower is better)
+
+| Model | MAE | RMSE | 90% interval coverage | Mean interval width |
+|---|---|---|---|---|
+| zero_change | **0.0151** | **0.0514** | 0.907 | 0.108 |
+| group_median | 0.0162 | 0.0532 | 0.903 | 0.115 |
+| pooled_ridge | 0.0190 | 0.0525 | 0.911 | 0.120 |
+
+**Shock detection** (`WATCH` when the upper bound reaches the threshold)
+
+| Threshold | Shocks in test | Model | Watch precision | Watch recall | False watches per 100 |
+|---|---|---|---|---|---|
+| 3% | 347 (6.7%) | zero_change | 0.067 | 1.000 | 93.3 |
+| | | pooled_ridge | 0.052 | 0.726 | 89.2 |
+| 5% | 243 (4.7%) | zero_change | 0.047 | 1.000 | 95.3 |
+| | | group_median | 0.040 | 0.819 | 91.1 |
+| | | pooled_ridge | 0.025 | 0.449 | 82.9 |
+| 10% | 97 (1.9%) | all three | 0.000 | 0.000 | 0.0 |
+
+No model raised a single `ALERT` (lower bound above the threshold) at any threshold. Full tables: `results/official_spi_t0.03/`, `t0.05/` and `t0.10/` (`metrics.csv`, `summary.json`). Predictions are not committed because they contain PBS-derived prices.
+
+What the numbers say:
+
+- **The pooled ridge does not beat the simplest baseline.** Predicting "no change" has the lowest error. The median weekly price change in the test weeks is exactly 0%: most SPI prices stay the same from one week to the next, and four weeks of past returns carry little information about the next one.
+- **The intervals are honest but too wide to warn.** Coverage is close to the 90% target for every model, but the interval half-width (about 5.4–6.0% in log terms) is larger than a 3% or 5% shock, so `WATCH` fires for almost every series and means nothing. At 10% it never fires. This is a calibration success and a warning failure.
+- **Many shocks are not market dynamics.** The items with the most 5% shocks in the test weeks were Hi-Speed Diesel (33% of city-weeks), wheat flour bags and tomatoes (25% each), and petrol and onions (17%). Fuel prices are set by government notification, and seasonal vegetables jump with supply; neither is visible in an item's own recent returns.
+
+So v0.2.0 is a **negative result**: on this snapshot, lagged own-price features are not enough for weekly shock warning in Pakistan. It sets the bar any richer model has to clear. Next steps: add administered-price calendars (fuel notifications), cross-item and cross-city signals, and multiple rolling-origin folds over newer PBS releases, and report recall at a fixed false-watch budget instead of a fixed interval.
 
 ## Reproducibility and evaluation
 

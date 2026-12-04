@@ -11,3 +11,8 @@ data/synthetic/*
 !data/synthetic/.gitkeep
 results/*
 !results/.gitkeep
+# official-data runs: keep the metrics and run summary, not predictions.csv (PBS-derived prices)
+!results/official_spi_t*/
+results/official_spi_t*/*
+!results/official_spi_t*/metrics.csv
+!results/official_spi_t*/summary.json
