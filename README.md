@@ -96,6 +96,8 @@ First run of the full pipeline on the pinned PBS weekly SPI city–item file: 51
 | group_median | 0.0162 | 0.0532 | 0.903 | 0.115 |
 | pooled_ridge | 0.0190 | 0.0525 | 0.911 | 0.120 |
 
+![Forecast error and interval coverage](figures/forecast_errors.png)
+
 **Shock detection** (`WATCH` when the upper bound reaches the threshold)
 
 | Threshold | Shocks in test | Model | Watch precision | Watch recall | False watches per 100 |
