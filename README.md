@@ -144,3 +144,9 @@ Tests use temporary synthetic fixtures. They do not download data or require net
 ## Research integrity
 
 Do not claim that synthetic observations are real, that model outputs establish causal drivers, or that a market-price alert measures household hunger. Do not claim operational accuracy until the official-source pipeline has been run, results have been independently checked, and out-of-time evaluation has been repeated on newer releases.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
