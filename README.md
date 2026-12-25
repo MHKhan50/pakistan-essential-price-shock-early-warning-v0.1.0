@@ -1,6 +1,7 @@
 # PakPriceSentinel
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24229151.svg)](https://doi.org/10.5281/zenodo.24229151)
+[![tests](https://github.com/MHKhan50/pakistan-essential-price-shock-early-warning-v0.1.0/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/pakistan-essential-price-shock-early-warning-v0.1.0/actions/workflows/tests.yml)
 
 **Leakage-safe, cross-city early warning of essential-item price shocks in Pakistan**  
 Version: `0.2.0` · Research prototype · 4 December 2026
